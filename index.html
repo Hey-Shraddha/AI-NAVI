@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI-Navi Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <script src="script.js"></script>
+
+  <header>
+    <h1>Welcome to AI-Navi</h1>
+    <p>Discover the best AI tools tailored to you</p>
+  </header>
+
+  <section class="form-section">
+    <form id="loginForm" action="query.html" method="GET">
+      <label for="persona">I am a:</label>
+      <select name="persona" required>
+        <option value="">--Select--</option>
+        <option value="Student">Student</option>
+        <option value="Employee">Employee</option>
+        <option value="Entrepreneur">Entrepreneur</option>
+      </select>
+
+      <label for="role">My Role:</label>
+      <input type="text" name="role" placeholder="e.g., Developer, Analyst" required>
+
+      <label for="skills">My Key Skills:</label>
+      <input type="text" name="skills" placeholder="e.g., Graphic Design, Coding" required>
+
+      <button type="submit">Continue</button>
+    </form>
+  </section>
+</body>
+</html>

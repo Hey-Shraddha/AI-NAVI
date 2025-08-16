@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI-Navi Query</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>AI-Navi</h1>
+    <p>Tell us your task – we'll recommend the right AI tools</p>
+  </header>
+
+  <section class="form-section">
+    <div class="user-info" id="userInfo"></div>
+
+    <form id="queryForm">
+      <label for="query">Enter your task or query:</label>
+      <textarea id="query" placeholder="e.g., I want to generate social media posts" required></textarea>
+      <button type="submit">Find AI Tools</button>
+    </form>
+  </section>
+
+  <section class="results" id="results" style="display: none;">
+    <h2>Recommended Tools:</h2>
+    <ul id="toolList">
+      <!-- Tool suggestions will appear here -->
+    </ul>
+  </section>
+
+  <script>
+    // Display persona info from login page
+    const params = new URLSearchParams(window.location.search);
+    const persona = params.get("persona");
+    const role = params.get("role");
+    const skills = params.get("skills");
+
+    document.getElementById("userInfo").innerHTML = `
+      <p><strong>Persona:</strong> ${persona}</p>
+      <p><strong>Role:</strong> ${role}</p>
+      <p><strong>Skills:</strong> ${skills}</p>
+    `;
+
+    // Basic tool match simulation
+    document.getElementById("queryForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const query = document.getElementById("query").value.toLowerCase();
+      const toolList = document.getElementById("toolList");
+      const results = document.getElementById("results");
+
+      // Simple keyword match
+      toolList.innerHTML = '';
+      if (query.includes("write") || query.includes("content")) {
+        toolList.innerHTML += `<li><strong>Copy.ai</strong> – Great for content writing</li>`;
+      }
+      if (query.includes("image") || query.includes("graphic")) {
+        toolList.innerHTML += `<li><strong>Canva AI</strong> – Design stunning visuals with AI</li>`;
+      }
+      if (query.includes("code") || query.includes("program")) {
+        toolList.innerHTML += `<li><strong>GitHub Copilot</strong> – AI code assistant</li>`;
+      }
+
+      if (!toolList.innerHTML) {
+        toolList.innerHTML = `<li>No matching tools found. Try rephrasing your query.</li>`;
+      }
+
+      results.style.display = "block";
+    });
+  </script>
+</body>
+</html>
